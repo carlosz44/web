@@ -27,3 +27,7 @@ To verify the cron works, read `keepalive.pinged_at`: it should be from the last
 ESLint 10 is ignored via `@dependabot ignore this major version` (PR #50, September 2026). ESLint 10 removed `context.getFilename()`, which `eslint-plugin-react` still calls, so `npm run lint` dies with `TypeError: contextOrFilename.getFilename is not a function`. `eslint-plugin-react@7.37.5` declares no ESLint 10 peer support and `eslint-config-next` depends on `^7.37.0`, so this is upstream, not ours.
 
 Once `eslint-plugin-react` ships ESLint 10 support, clear the ignore with `@dependabot unignore eslint` on any Dependabot PR (or from the Dependabot dashboard). Otherwise 10.x is never proposed again.
+
+## esbuild override for drizzle-kit
+
+`package.json` overrides the esbuild under `@esbuild-kit/core-utils` to `^0.25.0`. drizzle-kit 0.31 still declares the deprecated `@esbuild-kit/esm-loader`, which pins esbuild 0.18 (GHSA-67mh-4wv8-2f99), but never loads it. Remove the override when moving to drizzle-kit 1.0, which drops that dependency.
