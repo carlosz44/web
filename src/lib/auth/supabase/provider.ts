@@ -13,7 +13,9 @@ async function getCurrentUser(): Promise<AdminUser | null> {
     return null;
   }
 
-  const githubId = Number(user.user_metadata?.provider_id);
+  // Never from user_metadata: an account can edit its own.
+  const github = user.identities?.find((i) => i.provider === "github");
+  const githubId = Number(github?.identity_data?.sub);
   if (!Number.isFinite(githubId)) {
     return null;
   }
@@ -21,7 +23,7 @@ async function getCurrentUser(): Promise<AdminUser | null> {
   return {
     id: user.id,
     githubId,
-    username: user.user_metadata?.user_name ?? null,
+    username: github?.identity_data?.user_name ?? null,
   };
 }
 
